@@ -1,14 +1,28 @@
-// 引入createApp用于创建应用
-import {createApp} from 'vue';
-// 引入App组件
-import App from './App.vue';
-// 引入路由器
-import router from './router';
+import {createApp} from 'vue'
+import App from './App.vue'
+import Hello from './Hello.vue'
 
-// 创建一个应用
-const app = createApp(App);
-// 使用路由器
-app.use(router);
-// 挂载整个应用到app容器中
-app.mount('#app');
-    
+// 创建应用
+const app = createApp(App)
+app.component("Hello", Hello);
+app.config.globalProperties.x = 99
+
+// globalProperties解决方案，不建议这么用
+declare module "vue" {
+  interface ComponentCustomProperties {
+    x:number
+  }
+}
+
+// 自定义指令
+app.directive('beauty',(element,{value})=>{
+  element.innerText += value
+  element.style.color ='green'
+  element.style.backgroundColor='yellow'
+})
+
+/* setTimeout(()=>{
+  app.unmount()
+},2000) */
+// 挂载应用
+app.mount('#app')
